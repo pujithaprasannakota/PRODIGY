@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Weather App</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #74ebd5, #9face6);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    .container {
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        text-align: center;
+        width: 300px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    input {
+        padding: 10px;
+        width: 70%;
+        margin-bottom: 10px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+    }
+
+    button {
+        padding: 10px;
+        border: none;
+        background: #3498db;
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #2980b9;
+    }
+
+    .weather {
+        margin-top: 20px;
+    }
+
+    .temp {
+        font-size: 32px;
+        font-weight: bold;
+    }
+
+    .error {
+        color: red;
+        margin-top: 10px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>🌤 Weather App</h2>
+
+    <input type="text" id="city" placeholder="Enter city name">
+    <br>
+    <button onclick="getWeatherByCity()">Search</button>
+    <button onclick="getLocationWeather()">Use My Location</button>
+
+    <div class="weather" id="weatherData"></div>
+    <div class="error" id="errorMsg"></div>
+</div>
+
+<script>
+const apiKey = "64a51570138f986a1e7f6fb8786468ab";
+
+// Fetch weather by city
+function getWeatherByCity() {
+    const city = document.getElementById("city").value.trim();
+    const errorDiv = document.getElementById("errorMsg");
+    const weatherDiv = document.getElementById("weatherData");
+
+    errorDiv.innerText = "";
+    weatherDiv.innerHTML = "";
+
+    if (city === "") {
+        errorDiv.innerText = "Please enter a valid city name";
+        return;
+    }
+
+    fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`)
+        .then(res => res.json())
+        .then(data => {
+            if (data.cod === 200 || data.cod === "200") {
+                displayWeather(data);
+            } else {
+                errorDiv.innerText = "City not found ❌";
+            }
+        })
+        .catch(() => {
+            errorDiv.innerText = "Network error. Try again.";
+        });
+}
+
+// Fetch weather by location
+function getLocationWeather() {
+    const errorDiv = document.getElementById("errorMsg");
+    const weatherDiv = document.getElementById("weatherData");
+
+    errorDiv.innerText = "";
+    weatherDiv.innerHTML = "";
+
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(position => {
+            const lat = position.coords.latitude;
+            const lon = position.coords.longitude;
+
+            fetch(`https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${apiKey}&units=metric`)
+                .then(res => res.json())
+                .then(data => {
+                    if (data.cod === 200 || data.cod === "200") {
+                        displayWeather(data);
+                    } else {
+                        errorDiv.innerText = "Unable to fetch location weather ❌";
+                    }
+                });
+        }, () => {
+            errorDiv.innerText = "Location access denied ❌";
+        });
+    } else {
+        errorDiv.innerText = "Geolocation not supported ❌";
+    }
+}
+
+// Display weather safely
+function displayWeather(data) {
+    const weatherDiv = document.getElementById("weatherData");
+
+    weatherDiv.innerHTML = `
+        <h3>${data.name}</h3>
+        <div class="temp">${data.main.temp}°C</div>
+        <p>${data.weather[0].description}</p>
+        <p>Humidity: ${data.main.humidity}%</p>
+        <p>Wind: ${data.wind.speed} m/s</p>
+    `;
+}
+</script>
+
+</body>
+</html>

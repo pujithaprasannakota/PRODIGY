@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Interactive Navbar</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      height: 2000px; /* For scrolling demo */
+    }
+
+    /* Navbar base style */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: transparent;
+      padding: 15px 0;
+      transition: all 0.3s ease;
+      z-index: 1000;
+    }
+
+    /* Navbar when scrolled */
+    nav.scrolled {
+      background: #333;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    /* Menu container */
+    ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+    }
+
+    ul li {
+      margin: 0 20px;
+    }
+
+    /* Menu links */
+    ul li a {
+      text-decoration: none;
+      color: white;
+      font-size: 18px;
+      transition: all 0.3s ease;
+      padding: 5px 10px;
+    }
+
+    /* Hover effect */
+    ul li a:hover {
+      color: #00c3ff;
+      border-bottom: 2px solid #00c3ff;
+    }
+
+    /* Change link color when scrolled */
+    nav.scrolled ul li a {
+      color: #fff;
+    }
+
+    nav.scrolled ul li a:hover {
+      color: #00ffcc;
+      border-bottom: 2px solid #00ffcc;
+    }
+
+    /* Demo sections */
+    section {
+      height: 100vh;
+      padding-top: 80px;
+      text-align: center;
+      font-size: 40px;
+    }
+
+    #home { background: #1abc9c; }
+    #about { background: #3498db; }
+    #services { background: #9b59b6; }
+    #contact { background: #e74c3c; }
+
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Sections -->
+  <section id="home">Home Section</section>
+  <section id="about">About Section</section>
+  <section id="services">Services Section</section>
+  <section id="contact">Contact Section</section>
+
+  <!-- JavaScript -->
+  <script>
+    const navbar = document.getElementById("navbar");
+
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add("scrolled");
+      } else {
+        navbar.classList.remove("scrolled");
+      }
+    });
+  </script>
+
+</body>
+</html>
